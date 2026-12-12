@@ -53,6 +53,7 @@ test("server-renders the 1.2.1 restrained exhibition index", async () => {
   assert.equal((html.match(/id="artworks"/g) ?? []).length, 1);
   const chronologicalProjects = [
     "nerve-maps",
+    "signal-studies",
     "micrographia",
     "night-shift",
     "hundred-trees",
@@ -103,9 +104,13 @@ test("server-renders the 1.2.1 restrained exhibition index", async () => {
   assert.match(html, /many-mansions-flyer\.jpg/);
   assert.doesNotMatch(html, /many-mansions-album\.jpg/);
   assert.match(html, /nerve-maps-anatomy\.jpg/);
+  const signalStudies = html.match(/id="signal-studies"[\s\S]*?<\/section>/)?.[0] ?? "";
+  assert.match(signalStudies, /<h2>Signal Studies<\/h2><time>2024–present<\/time>/);
+  assert.match(signalStudies, /\/optimized\/thumb\/images\/polymetric-fields\.webp/);
+  assert.equal((signalStudies.match(/href="https:\/\/moleculesynth\.com\/signal-studies\/"/g) ?? []).length, 2);
   assert.doesNotMatch(html, /optimized\/thumb\/images\/nerve-maps\.jpg/);
   assert.equal((html.match(/class="project-thumbnail-contain"/g) ?? []).length, 2);
-  assert.equal((html.match(/project-header-thumbnail/g) ?? []).length, 22);
+  assert.equal((html.match(/project-header-thumbnail/g) ?? []).length, 23);
   assert.match(html, /\/optimized\/thumb\/artworks\/view-of-the-walkway\.jpg/);
   assert.doesNotMatch(html, /trees-stream|selva-stream|micro-stream|metalworks-stream|night-stream|molecule-stream|shrink-stream|consumerisms-stream|tarot-stream|gan-stream|bpow-stream|prototype-stream|sound-stream|many-mansions-cover|movieposter-hero/);
   assert.doesNotMatch(html, /<figcaption>Speakers|<figcaption>ShopBot frame|<figcaption>Rolling classroom system|<figcaption>Material studies|<figcaption>Wood \+ sound|<figcaption>Fur \+ steel/);
@@ -181,6 +186,7 @@ test("ships the restrained design system and deep archives without the source li
   ]);
   const newGalleryAssets = await Promise.all([
     "../public/optimized/thumb/images/nerve-maps-anatomy.jpg",
+    "../public/optimized/thumb/images/polymetric-fields.webp",
     "../public/optimized/thumb/art/many-mansions-flyer.jpg",
     "../public/optimized/full/images/molecule-santiago-chile.jpg",
     "../public/optimized/full/art/playable-racecar-game.jpg",

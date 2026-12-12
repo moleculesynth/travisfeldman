@@ -629,6 +629,15 @@ export default function Home() {
         />
 
         <ExpandableProject
+          id="signal-studies"
+          className="project-sound project-signal-studies"
+          title="Signal Studies"
+          year="2024–present"
+          links={<ExternalLink href="https://moleculesynth.com/signal-studies/">Play the studies</ExternalLink>}
+          thumbnail={{ src: "/optimized/thumb/images/polymetric-fields.webp", alt: "Signal Studies – Polymetric Fields with four orange hands on concentric rhythm cycles", href: "https://moleculesynth.com/signal-studies/" }}
+        />
+
+        <ExpandableProject
           id="micrographia"
           className="project-micro"
           title="Micrographia"
