@@ -106,6 +106,7 @@ test("server-renders the 1.2.1 restrained exhibition index", async () => {
   assert.match(html, /nerve-maps-anatomy\.jpg/);
   const signalStudies = html.match(/id="signal-studies"[\s\S]*?<\/section>/)?.[0] ?? "";
   assert.match(signalStudies, /<h2>Signal Studies<\/h2><time>2024–present<\/time>/);
+  assert.match(signalStudies, />Play(?:<!-- -->)? <span aria-hidden="true">↗<\/span><\/a>/);
   assert.match(signalStudies, /\/optimized\/thumb\/images\/polymetric-fields\.webp/);
   assert.equal((signalStudies.match(/href="https:\/\/moleculesynth\.com\/signal-studies\/"/g) ?? []).length, 2);
   assert.doesNotMatch(html, /optimized\/thumb\/images\/nerve-maps\.jpg/);
