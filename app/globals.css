@@ -338,6 +338,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .gallery-panel > .gallery-project:nth-of-type(4n + 2) { background: var(--surface); }
 .gallery-panel > .gallery-project:nth-of-type(4n + 3) { background: var(--surface-dark); }
 .gallery-panel > .gallery-project:nth-of-type(4n) { background: var(--surface-deep); }
+.gallery-panel > .gallery-project.project-signal-studies {
+  background-image: linear-gradient(105deg, var(--surface) 15%, var(--surface-dark) 70%);
+}
+.project-signal-studies .project-header-thumbnail { background: #1a1b19; }
+.project-signal-studies .project-header-thumbnail img { object-fit: contain; object-position: center; }
 
 .trees-stream {
   display: grid;
@@ -493,6 +498,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
   }
   .project-sound .project-heading-layout-compact { height: 116px; }
   .project-heading-layout-compact .project-heading-copy { padding: 1.4rem 1.1rem; }
+  .project-signal-studies .project-heading-copy { padding-block: 1rem; }
   .project-preview { padding: 0 1.1rem 1.4rem; }
   .project-preview > * { max-width: none; width: 100%; }
   .archive-grid, .archive-metal { grid-template-columns: repeat(3, 1fr); }
