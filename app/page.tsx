@@ -596,6 +596,7 @@ export default function Home() {
 
           <section>
             <h2>SOUND</h2>
+            <IndexLink href="https://moleculesynth.com/signal-studies/" year="2026">Signal Studies</IndexLink>
             <IndexLink href="#nerve-maps" year="2025–present">Nerve Maps</IndexLink>
             <IndexLink href="#many-mansions" year="2012–14">The Many Mansions</IndexLink>
           </section>
